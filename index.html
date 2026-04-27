@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Safal Pariksha - RBSE & CBSE Class 10/12 | 90%+ Guaranteed</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i { color: #ffd700; }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+            position: relative;
+        }
+
+        .nav-menu a:hover {
+            color: #ffd700;
+            transform: translateY(-2px);
+        }
+
+        .board-toggle {
+            background: rgba(255,255,255,0.2);
+            border: none;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            text-align: center;
+            padding: 120px 2rem 80px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: #ffd700;
+            color: #333;
+            padding: 15px 40px;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(255,215,0,0.4);
+        }
+
+        .cta-button:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(255,215,0,0.6);
+        }
+
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Board Tabs */
+        .board-tabs {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-bottom: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            padding: 12px 24px;
+            border: 2px solid #667eea;
+            background: white;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Content Sections */
+        .content-section {
+            display: none;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+        }
+
+        .card h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* Timetable */
+        .timetable {
+            overflow-x: auto;
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 1.5rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #dee2e6;
+        }
+
+        th {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Formula Sheet */
+        .formula-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .formula-card {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 15px;
+        }
+
+        /* Mock Test */
+        .mock-test {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            color: white;
+            text-align: center;
+            padding: 3rem;
+            border-radius: 20px;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2.5rem; }
+            .nav-menu { display: none; }
+            .container { padding: 1rem; }
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Scroll Progress */
+        .progress-bar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            height: 4px;
+            background: #ffd700;
+            z-index: 1001;
+            transition: width 0.3s;
+        }
+    </style>
+</head>
+<body>
+    <!-- Progress Bar -->
+    <div class="progress-bar" id="progressBar"></div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-graduation-cap"></i>
+                Safal Pariksha
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#home">Home</a></li>
+                <li><a href="#strategy">Strategy</a></li>
+                <li><a href="#timetable">Timetable</a></li>
+                <li><a href="#mock">Mock Tests</a></li>
+                <li><a href="#exam-tips">Exam Tips</a></li>
+            </ul>
+            <button class="board-toggle" onclick="toggleBoard()">
+                <span id="currentBoard">CBSE</span> <i class="fas fa-exchange-alt"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1><i class="fas fa-trophy"></i> Safal Pariksha</h1>
+            <p>Complete Study Program for <strong>RBSE & CBSE</strong> Class 10/12<br>
+            <strong>90%+ Guaranteed</strong> for Average Students</p>
+            <a href="#strategy" class="cta-button">
+                <i class="fas fa-rocket"></i> Start Your Journey
+            </a>
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Board Selection -->
+        <div class="board-tabs">
+            <button class="tab-btn active" onclick="showBoard('cbse')">CBSE</button>
+            <button class="tab-btn" onclick="showBoard('rbse')">RBSE</button>
+            <button class="tab-btn" onclick="showBoard('both')">Both</button>
+        </div>
+
+        <!-- Subject Strategy -->
+        <section id="strategy" class="content-section active">
+            <div class="card">
+                <h3><i class="fas fa-book"></i> 📚 Subject-wise Strategy</h3>
+                <div id="cbse-strategy">
+                    <h4>CBSE Class 10 High-Weightage</h4>
+                    <div class="formula-grid">
+                        <div>
+                            <strong>Maths (86 Marks)</strong><br>
+                            Trigonometry: 12M ⭐⭐⭐<br>
+                            Surface Areas: 10M ⭐⭐⭐<br>
+                            Triangles: 8M ⭐⭐
+                        </div>
+                        <div>
+                            <strong>Science (80 Marks)</strong><br>
+                            Light Reflection: 12M ⭐⭐⭐<br>
+                            Electricity: 8M ⭐⭐⭐<br>
+                            Carbon: 8M ⭐⭐
+                        </div>
+                    </div>
+                </div>
+                <div id="rbse-strategy" style="display:none;">
+                    <h4>RBSE Class 10 High-Weightage</h4>
+                    <div class="formula-grid">
+                        <div>
+                            <strong>गणित (80 Marks)</strong><br>
+                            त्रिकोणमिति: 10M ⭐⭐⭐<br>
+                            क्षेत्रमिति: 12M ⭐⭐⭐<br>
+                            समुच्चय: 8M ⭐⭐
+                        </div>
+                        <div>
+                            <strong>विज्ञान</strong><br>
+                            प्रकाश परावर्तन: 10M ⭐⭐⭐<br>
+                            विद्युत: 8M ⭐⭐⭐
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Timetable -->
+        <section id="timetable" class="content-section">
+            <div class="card">
+                <h3><i class="fas fa-clock"></i> ⏱️ Daily Study Timetable (6-7 Hours)</h3>
+                <div class="timetable">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Time</th>
+                                <th>Monday-Friday</th>
+                                <th>Saturday</th>
+                                <th>Sunday</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>6:00-7:00 AM</td>
+                                <td>Exercise + Breakfast</td>
+                                <td>Exercise + Breakfast</td>
+                                <td>Sleep In</td>
+                            </tr>
+                            <tr>
+                                <td>7:00-9:00 AM</td>
+                                <td><strong>MATHS (2 hrs)</strong></td>
+                                <td>Science</td>
+                                <td><strong>FULL MOCK TEST</strong></td>
+                            </tr>
+                            <tr>
+                                <td>9:15-11:00 AM</td>
+                                <td>Science</td>
+                                <td>Social Science</td>
+                                <td>Test Analysis</td>
+                            </tr>
+                            <tr>
+                                <td>11:15-1:00 PM</td>
+                                <td>Social Science</td>
+                                <td>English + Revision</td>
+                                <td>Weak Topics</td>
+                            </tr>
+                            <tr>
+                                <td>2:00-5:00 PM</td>
+                                <td>English + Practice</td>
+                                <td>Previous Papers</td>
+                                <td>Formula Revision</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- Formula Sheet -->
+        <section class="content-section">
+            <div class="card">
+                <h3><i class="fas fa-calculator"></i> 📝 Quick Formula Sheets</h3>
+                <div class="formula-grid">
+                    <div class="formula-card">
+                        <h4>Maths - Trigonometry</h4>
+                        <pre>sinθ = Opp/Hyp
+cosθ = Adj/Hyp
+sin²θ + cos²θ = 1
+tanθ = sinθ/cosθ</pre>
+                    </div>
+                    <div class="formula-card">
+                        <h4>Physics - Electricity</h4>
+                        <pre>V = IR
+P = VI = I²R
+Series: R = R₁+R₂
+Parallel: 1/R = 1/R₁+1/R₂</pre>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Mock Test -->
+        <section id="mock" class="content-section">
+            <div class="mock-test card">
+                <h3><i class="fas fa-file-alt"></i> 🧪 Full Mock Tests</h3>
+                <p><strong>CBSE Class 10 Maths Mock Test 1</strong></p>
+                <div style="background:white;color:#333;padding:1rem;border-radius:10px;margin:1rem 0;">
+                    <strong>Q1 (1M):</strong> HCF of 12, 18, 24? <br>
+                    <strong>Ans:</strong> 6
+                </div>
+                <a href="#" class="cta-button" style="background:white;color:#667eea;">
+                    Download Full Paper <i class="fas fa-download"></i>
+                </a>
+            </div>
+        </section>
+
+        <!-- Exam Tips -->
+        <section id="exam-tips" class="content-section">
+            <div class="card">
+                <h3><i class="fas fa-lightbulb"></i> 🎯 Exam Day Strategy</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;">
+                    <div>
+                        <h4>⏰ Time Management</h4>
+                        <ul>
+                            <li>10 min: Read paper</li>
+                            <li>45 min: Section A+B</li>
+                            <li>60 min: Section C</li>
+                            <li>45 min: Section D</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>✅ Must Do</h4>
+                        <ul>
+                            <li>Draw diagrams</li>
+                            <li>Write formulas first</li>
+                            <li>Attempt all 1-markers</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>❌ Avoid</h4>
+                        <ul>
+                            <li>Cut/copy work</li>
+                            <li>Extra writing</li>
+                            <li>No rough work shown</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Wellbeing -->
+        <section class="content-section">
+            <div class="card">
+                <h3><i class="fas fa-heart"></i> 🧘 Student Wellbeing</h3>
+                <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:1.5rem;">
+                    <div>
+                        <h4>Anti-Stress Plan</h4>
+                        <ul>
+                            <li>7-8 hrs sleep</li>
+                            <li>30 min walk daily</li>
+                            <li>Phone OFF 9AM-8PM</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Focus Technique</h4>
+                        <p><strong>Pomodoro:</strong> 25 min study + 5 min break</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer -->
+    <footer style="background:#333;color:white;text-align:center;padding:2rem;margin-top:3rem;">
+        <p>&copy; 2024 Safal Pariksha. Made with ❤️ for RBSE & CBSE Students</p>
+        <p><strong>Target: 90%+ Guaranteed | Consistency > Intensity</strong></p>
+    </footer>
+
+    <script>
+        // Smooth Scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+
+        // Board Toggle
+        let currentBoard = 'cbse';
+        function showBoard(board) {
+            currentBoard = board;
+            document.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            document.getElementById('currentBoard').textContent = board.toUpperCase();
+            
+            // Show content based on board
+            if (board === 'cbse') {
+                document.getElementById('cbse-strategy').style.display = 'block';
+                document.getElementById('rbse-strategy').style.display = 'none';
+            } else if (board === 'rbse') {
+                document.getElementById('cbse-strategy').style.display = 'none';
+                document.getElementById('rbse-strategy').style.display = 'block';
+            }
+        }
+
+        // Progress Bar
+        window.addEventListener('scroll', () => {
+            const scrolled = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            document.getElementById('progressBar').style.width = scrolled + '%';
+        });
+
+        // Active Section on Scroll
+        window.addEventListener('scroll', () => {
+            const sections = document.querySelectorAll('section[id]');
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+        });
+    </script>
+</body>
+</html>
